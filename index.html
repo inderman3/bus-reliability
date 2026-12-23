@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How late is your bus, really? · Bus Reliability, King County</title>
+<meta name="description" content="Look up how often King County Metro buses run early, on time and late, by route, stop and hour. An independent project, not affiliated with Metro.">
+<meta name="theme-color" content="#16304f">
+<!-- the app used to live at this address: send its old links on -->
+<script>if (location.hash.startsWith("#/")) location.replace("app/" + location.hash);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Bitter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="static/style.css?v=20261223001236">
+<link rel="stylesheet" href="static/landing.css?v=20261223001236">
+</head>
+<body class="landing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="./"><span class="mark">BR</span><span><b>BUS RELIABILITY</b><small>King County · independent estimates</small></span></a>
+  <div class="grow"></div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#hours">Time of day</a>
+    <a href="#routes">Routes</a>
+    <a href="#how">How it works</a>
+  </nav>
+  <a class="btn light" href="app/">Open the map</a>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="netmap" id="netmap"></div>
+    <div class="plate">
+      <h1>How late is your bus, really?</h1>
+      <p>See how often King County Metro buses run early, on time and late, worked out from Metro's own live arrival data.</p>
+      <form class="search" id="search" role="search" autocomplete="off">
+        <input name="q" type="search" placeholder="Route, stop or place" aria-label="Search a route, stop or place">
+        <button type="submit">Look it up</button>
+        <div class="suggest" id="suggest"></div>
+      </form>
+      <p class="try" id="try"></p>
+    </div>
+    <div class="key" aria-label="Map colours: share of arrivals on time">
+      <b>Arrivals on time</b>
+      <span><i class="t-good"></i>80% or more</span><span><i class="t-mid"></i>70 to 80%</span><span><i class="t-alert"></i>Under 70%</span><span><i class="nodata"></i>Not enough data</span>
+    </div>
+    <div class="linetip" id="linetip" hidden></div>
+  </section>
+
+  <section class="split" id="split" aria-labelledby="split-h">
+    <div class="wrap"><h2 id="split-h">Out of every 100 arrivals</h2><p class="lede" id="split-lede">Loading the county figures…</p></div>
+    <div class="blocks" id="blocks"></div>
+    <div class="wrap"><p class="fine" id="split-fine"></p></div>
+  </section>
+
+  <section class="wrap hours" id="hours" aria-labelledby="hours-h">
+    <h2 id="hours-h">When buses run late</h2>
+    <p class="lede" id="hours-lede">Loading the hourly figures…</p>
+    <div class="hourbars" id="hourbars"></div>
+    <p class="fine" id="hours-fine"></p>
+  </section>
+
+  <section class="wrap ranks" id="routes" aria-labelledby="routes-h">
+    <h2 id="routes-h">The routes at each end</h2>
+    <p class="lede" id="ranks-lede">Loading the routes…</p>
+    <div class="boards" id="boards"></div>
+    <a class="more" href="app/#/routes">See every route</a>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How the figures are made</h2>
+      <ol>
+        <li><h3>Take the schedule</h3><p>Metro publishes the time each bus is due at each stop.</p></li>
+        <li><h3>Follow the live feed</h3><p>Metro's real-time feed gives predicted arrival times. The last one reported as the bus reaches a stop is taken as its arrival.</p></li>
+        <li><h3>Compare the two</h3><p id="how-window">Each arrival is counted as early, on time or late.</p></li>
+      </ol>
+      <div class="cant">
+        <h3>What this can't tell you</h3>
+        <ul>
+          <li>Arrival times are inferred from the feed. Nobody stood at the stop with a watch.</li>
+          <li>A trip the feed never showed may still have run.</li>
+          <li id="how-span">A few weeks of data can't speak for other seasons.</li>
+        </ul>
+        <a class="more" href="app/#/method">Read the full method</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap close">
+    <h2>Find your route on the map</h2>
+    <p class="lede">Every route, stop and city in the county, by day and time of day.</p>
+    <a class="btn" href="app/">Open the map</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div><b>BUS RELIABILITY</b><p>An independent project. Not affiliated with, endorsed by, or operated by King County Metro or King County. All figures are this app's own estimates, not Metro's official results.</p><p id="attribution"></p></div>
+  <nav aria-label="Footer">
+    <a href="app/#/method">Method &amp; limits</a>
+    <a href="app/#/method/sources">Data sources</a>
+    <a href="https://github.com/inderman3/bus-reliability/issues" target="_blank" rel="noopener">Report a problem</a>
+  </nav>
+</footer>
+
+<script>window.SITE = {"app": "app/", "data": "data/", "v": "20261223001236"};</script>
+<script src="static/static-api.js?v=20261223001236"></script>
+<script src="static/common.js?v=20261223001236"></script>
+<script src="static/landing.js?v=20261223001236"></script>
+</body>
+</html>

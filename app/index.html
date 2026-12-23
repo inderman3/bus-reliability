@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus Reliability — King County · independent estimates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Bitter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../static/style.css?v=20261223001236">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../"><span class="mark">BR</span><span><b>BUS RELIABILITY</b><small>King County · independent estimates</small></span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#/map" data-tab="map">Map</a>
+    <a href="#/routes" data-tab="routes">Routes</a>
+    <a href="#/stops" data-tab="stops">Stops</a>
+    <a href="#/areas" data-tab="areas">Areas</a>
+    <a href="#/method" data-tab="method">Method</a>
+  </nav>
+  <div class="grow"></div>
+  <form class="search" id="search" role="search" autocomplete="off">
+    <span aria-hidden="true">⌕</span>
+    <input name="q" type="search" placeholder="Search a route, stop or place" aria-label="Search a route, stop or place">
+    <div class="suggest" id="suggest" role="listbox"></div>
+  </form>
+  <label class="daterange"><select id="daysel" aria-label="Service day"></select></label>
+</header>
+
+<main id="view" aria-live="polite"></main>
+
+<footer class="footer">
+  <div><b>BUS RELIABILITY</b><p>An independent prototype built on public GTFS and GTFS-RT data. Not affiliated with King County Metro.</p></div>
+  <nav aria-label="Footer">
+    <a href="#/method">Method &amp; limits</a>
+    <a href="#/method/sources">Data sources</a>
+    <a href="#" id="dl-all">Download data</a>
+    <a href="https://github.com/inderman3/bus-reliability/issues" target="_blank" rel="noopener">Report a problem</a>
+  </nav>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>window.SITE = {"app": "", "data": "../data/", "v": "20261223001236"};</script>
+<script src="../static/static-api.js?v=20261223001236"></script>
+<script src="../static/common.js?v=20261223001236"></script>
+<script src="../static/app.js?v=20261223001236"></script>
+</body>
+</html>

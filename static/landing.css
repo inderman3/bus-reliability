@@ -1,0 +1,131 @@
+/* Landing page. Tokens, top bar, badges, search list and footer come from style.css. */
+.landing { background: var(--paper); font-size: 17px; line-height: 1.55; accent-color: var(--good); }
+.landing ::selection { background: var(--navy); color: var(--cream); }
+.landing :focus-visible { outline: 3px solid var(--good); outline-offset: 3px; border-radius: 3px; }
+.landing .topbar :focus-visible, .landing .plate :focus-visible, .landing .how :focus-visible, .landing .footer :focus-visible { outline-color: var(--mid); }
+@media (prefers-reduced-motion: no-preference) { html:has(.landing) { scroll-behavior: smooth; } }
+.landing section[id] { scroll-margin-top: 56px; }
+.skip { position: absolute; left: -999px; z-index: 1100; background: var(--cream); padding: 10px 16px; }
+.skip:focus { left: 12px; top: 8px; }
+.landing .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.landing h1, .landing h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; text-wrap: balance; margin: 0; letter-spacing: .01em; }
+.landing h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.12; }
+.landing h3 { font: 700 22px/1.25 var(--display); letter-spacing: .02em; margin: 0; }
+.landing p { margin: 0; }
+.lede { max-width: 62ch; margin-top: 12px !important; font-size: 19px; text-wrap: pretty; }
+.fine { max-width: 80ch; font-size: 14px; color: var(--slate); }
+.btn { display: inline-flex; align-items: center; background: var(--navy); color: var(--cream); border-radius: 4px; padding: 12px 24px;
+  font: 700 18px/1.3 var(--display); letter-spacing: .05em; transition: background .18s ease-out; }
+.btn:hover { background: #234a78; }
+.btn.light { background: var(--cream); color: var(--navy); font-size: 14px; padding: 7px 14px; flex-shrink: 0; }
+.btn.light:hover { background: #fff; }
+.more { display: inline-block; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.more:hover { text-decoration-thickness: 2px; }
+
+/* ---------- hero: an enamel sign on the route map ---------- */
+.hero { position: relative; height: min(760px, calc(100svh - 56px)); min-height: 600px; background: var(--mapbg); display: flex; align-items: center; padding: 0 clamp(20px, 4vw, 64px); }
+.netmap { position: absolute; inset: 0; overflow: hidden; }
+.netmap svg { display: block; width: 100%; height: 100%; }
+.netmap .ln { fill: none; stroke-width: 2; stroke-linejoin: round; opacity: .85; pointer-events: none; transition: opacity .2s ease-out; }
+.netmap .hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
+.netmap.on .ln { opacity: .2; }
+.netmap.on .ln.sel { opacity: 1; stroke-width: 5; }
+.netmap text { font: 700 14px var(--display); letter-spacing: 2px; fill: var(--ink); paint-order: stroke; stroke: var(--mapbg); stroke-width: 5px; text-anchor: middle; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .netmap.draw .ln { stroke-dasharray: 1; animation: ride 1.6s cubic-bezier(.16, 1, .3, 1) backwards; }
+  @keyframes ride { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
+.plate { position: relative; z-index: 2; width: min(560px, 100%); background: var(--navy); color: var(--cream); border-radius: 10px; padding: 44px 44px 36px;
+  box-shadow: 0 18px 40px rgba(15, 26, 40, .28); }
+.plate::before { content: ""; position: absolute; inset: 9px; border: 2px solid var(--cream); border-radius: 5px; pointer-events: none; }
+.plate h1 { font-size: clamp(46px, 5.4vw, 78px); line-height: 1.08; }
+.plate > p { margin-top: 22px; max-width: 44ch; }
+.plate .search { width: 100%; height: 54px; margin-top: 26px; padding: 0 5px 0 16px; border-radius: 5px; z-index: 5; }
+.plate .search:focus-within { box-shadow: 0 0 0 3px var(--mid); }
+.plate .search input { font-size: 18px; outline: none; height: 100%; }
+.plate .search button { border: 0; background: var(--good); color: #fff; border-radius: 3px; height: 44px; padding: 0 18px; font: 700 17px var(--display); letter-spacing: .04em; transition: background .18s ease-out; }
+.plate .search button:hover { background: #0b57b0; }
+.plate .suggest { top: 60px; font-size: 15px; }
+.plate .suggest a { padding: 10px 14px; }
+.plate .try { font-size: 15px; min-height: 24px; }
+.try a { text-decoration: underline; text-underline-offset: 3px; }
+.key { position: absolute; right: 24px; bottom: 20px; z-index: 1; display: flex; gap: 16px; align-items: center; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 8px 14px; font-size: 13px; }
+.key b { font-weight: 600; }
+.key span { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.key i { width: 20px; height: 5px; border-radius: 2px; background: var(--tone); }
+.key .nodata { background: #9aa3ad; }
+.linetip { position: absolute; z-index: 3; pointer-events: none; display: flex; gap: 10px; align-items: center; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 7px 12px 7px 8px; font-size: 14px; box-shadow: var(--shadow); white-space: nowrap; }
+.linetip[hidden] { display: none; }
+
+/* ---------- county split ---------- */
+.split { padding: 88px 0 0; }
+.blocks { display: flex; gap: 4px; margin: 36px 0 18px; min-height: 210px; background: var(--paper); }
+.blocks > div { display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 20px; background: var(--tone); color: var(--on-tone); min-width: 0; }
+.blocks b { font: 700 clamp(48px, 7vw, 96px)/1 var(--display); }
+.blocks span { font-size: 18px; margin-top: 8px; }
+
+/* ---------- by hour ---------- */
+.hours { padding-top: 104px !important; }
+.hourbars { display: grid; grid-template-columns: repeat(19, 1fr); gap: 6px; height: 300px; margin: 40px 0 16px; }
+.hourbars > div { display: grid; grid-template-rows: 1fr auto; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; min-width: 0; }
+.hourbars .col { display: flex; flex-direction: column; justify-content: flex-end; }
+.hourbars .col i { display: block; background: var(--navy); border-radius: 2px 2px 0 0; }
+.hourbars .col b { font: 700 16px/1.5 var(--display); }
+.hourbars .peak i { background: var(--alert); }
+.hourbars .peak b { color: var(--alert); }
+.hourbars small { font-size: 13px; color: var(--slate); border-top: 1px solid var(--ink); padding-top: 6px; }
+
+/* ---------- route boards ---------- */
+.ranks { padding-top: 104px !important; padding-bottom: 104px !important; }
+.boards { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin: 40px 0 28px; }
+.boards h3 { padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.boards ol { list-style: none; margin: 0; padding: 0; }
+.boards a { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 13px 8px 13px 0; border-bottom: 1px solid var(--rule); transition: background .18s ease-out; }
+.boards a:hover { background: var(--select); }
+.boards .badge { width: 56px; font-size: 19px; padding: 5px 0; }
+.boards .nm { min-width: 0; line-height: 1.35; }
+.boards .nm small { display: block; font-size: 13px; color: var(--slate); }
+.boards .v { font: 700 28px/1 var(--display); }
+
+/* ---------- method ---------- */
+.how { background: var(--navy); color: var(--cream); padding: 88px 0; }
+.how ol { list-style: none; counter-reset: s; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.how li p { margin-top: 8px; }
+.how ol h3::before { counter-increment: s; content: counter(s) ". "; }
+.cant { margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(244, 241, 232, .4); display: grid; grid-template-columns: 1fr 2fr; gap: 16px 40px; }
+.cant ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 62ch; }
+.cant .more { grid-column: 2; justify-self: start; }
+
+.close { padding-top: 96px !important; padding-bottom: 104px !important; }
+.close .btn { margin-top: 28px; }
+.landing .footer p { max-width: 70ch; font-size: 13px; line-height: 1.5; }
+.landing .footer nav { flex-wrap: wrap; font-size: 13px; }
+.oops { color: var(--alert); }
+
+@media (max-width: 1100px) { .landing .topbar { overflow: visible; } .plate { width: min(500px, 100%); } .boards { gap: 36px; } }
+@media (max-width: 860px) {
+  .landing .nav { display: none; }
+  .landing .wrap { padding: 0 20px; }
+  .hero { display: block; height: auto; min-height: 0; padding: 12px 12px 0; }
+  .plate { width: auto; padding: 32px 28px 26px; }
+  .netmap { position: relative; inset: auto; height: 400px; margin: 0 -12px; }
+  .hero { display: flex; flex-direction: column; align-items: stretch; }
+  .hero .plate { order: -1; }
+  .key { position: static; margin: 0 -12px; border-width: 1px 0; border-radius: 0; gap: 6px 18px; flex-wrap: wrap; padding: 12px 20px; }
+  .key b { flex-basis: 100%; }
+  .split { padding-top: 64px; }
+  .blocks { flex-direction: column; min-height: 0; margin-top: 28px; }
+  .blocks > div { flex: none !important; flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 12px; padding: 12px 20px; }
+  .blocks > .big { padding-top: 90px; }
+  .hours, .ranks { padding-top: 72px !important; }
+  .ranks, .close { padding-bottom: 72px !important; }
+  .hourbars { gap: 2px; height: 240px; }
+  .hourbars .col b { font-size: 13px; }
+  .hourbars small { font-size: 11px; }
+  .boards, .how ol, .cant { grid-template-columns: 1fr; }
+  .how ol { gap: 28px; }
+  .cant .more { grid-column: 1; }
+  .how { padding: 64px 0; }
+  .close { padding-top: 72px !important; }
+}
+@media (max-width: 420px) { .landing .brand small { display: none; } .plate { padding: 30px 24px 24px; } .plate .search { padding-left: 12px; gap: 4px; } .plate .search input { font-size: 16px; } .plate .search button { padding: 0 12px; } }
